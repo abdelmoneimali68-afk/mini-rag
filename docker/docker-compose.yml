@@ -1,0 +1,29 @@
+services:
+  mongodb:
+
+    image: mongo:7.0.40-jammy
+
+    container_name: mongodb
+
+    ports:
+      - "27007:27017"
+
+    volumes:
+      - /home/administrator/mini-rag/mini-rag/docker/mongodb_data:/data/db
+
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+
+
+    networks:
+      - backend-network
+
+    restart: always
+
+volumes:
+  mongodb_data:
+
+networks:
+  backend-network:
+    

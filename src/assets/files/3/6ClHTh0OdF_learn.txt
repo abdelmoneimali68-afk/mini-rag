@@ -1,0 +1,15 @@
+goal.md               final capability, constraints, pass criteria, preferences
+  graph.md              dynamic competency graph (versioned: C000, C001, …)
+  learner_model.md      compact state of what you know / miss / prefer / repeat
+  frontier.md           ranked candidate next nodes with reasons and risks
+  graph_changelog.md    accepted bounded graph edits with evidence
+  graph_rejected.md     proposed edits rejected or held pending more evidence
+  ledger.tsv            one row per step: score, gate, action, weakness, next move
+  misconceptions.md     repeated wrong ideas and how they were addressed
+  term_debt.md          terms used before they were understood
+  rejected_steps.md     failed step designs and directions to avoid
+  template_changelog.md bounded updates to the reusable HTML layout
+  template.html         stable layout reused by every step
+  steps/                step_001.html, step_002.html, …
+  validations/          mixed cumulative review tests
+  capstone.html         final integrative test

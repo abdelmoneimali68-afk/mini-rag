@@ -9,6 +9,7 @@ class DataChunk(BaseModel):
     chunk_order : int = Field(..., description="Order of the data chunk in the sequence", ge=0)
     chunk_metadata : Optional[dict] #= Field(None, description="Optional metadata associated with the data chunk")
     chunk_project_id: ObjectId
+    resource_id: ObjectId = Field(default=None, description="ID of the file associated with the resource, if applicable")
     
 
 

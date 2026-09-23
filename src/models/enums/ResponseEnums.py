@@ -9,4 +9,5 @@ class ResponseStatus(Enum):
     FILE_UPLOADED_FAILED = "File upload failed"
     FILE_PROCESSED_FAILED = "File processing failed"
     FILE_PROCESSED_SUCCESSFULLY = "File processed successfully"
+    FILE_NOT_FOUND = "File not found"
     

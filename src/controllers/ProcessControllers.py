@@ -31,6 +31,9 @@ class ProcessController(BaseController):
         file_extension = self.get_file_extension(file_name)
         file_path = os.path.join(self.project_path, file_name)
 
+        if os.path.exists(file_path) is False:
+            return None
+
         if file_extension == ProcessEnums.TXT.value:
             return TextLoader(file_path, encoding="utf-8")
 
@@ -47,7 +50,7 @@ class ProcessController(BaseController):
         if loader:
             return loader.load()
         else:
-            raise ValueError(f"Unsupported file type for file: {file_name}")
+            return None
 
     def process_file_content(self, file_content: list, file_id: str, chunk_size: int=100, overlap_size: int=20):
         """

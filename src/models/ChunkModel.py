@@ -46,7 +46,7 @@ class ChunkModel(BaseDataModel):
             batch = chunks[i:i + batch_size]
             operations = [InsertOne(chunk.model_dump(exclude_unset=True, by_alias=True)) for chunk in batch]
             inserted_count = await self.collection.bulk_write(operations)
-            print(f"Inserted {inserted_count} chunks in batch {i // batch_size + 1}")
+            # print(f"Inserted {inserted_count} chunks in batch {i // batch_size + 1}")
             total_inserted_count += inserted_count.inserted_count
 
         return total_inserted_count

@@ -1,7 +1,7 @@
-from llm.LLMInterface import LLMInterface
+from ..LLMInterface import LLMInterface
 from openai import OpenAI
 import logging
-from LLMEnum import OpenAIEnums
+from ..LLMEnum import OpenAIEnums
 
 
 
@@ -17,7 +17,7 @@ class OpenAIProvider(LLMInterface):
         self.default_input_max_characters = default_input_max_characters
         self.default_output_max_tokens = default_output_max_tokens
         self.default_temperature = default_temperature
-        self.client = OpenAI(api_key=api_key, api_base=api_url)
+        self.client = OpenAI(api_key=api_key)
 
         self.logger = logging.getLogger(__name__)
 

@@ -10,11 +10,6 @@ class DataChunk(BaseModel):
     chunk_metadata : Optional[dict] #= Field(None, description="Optional metadata associated with the data chunk")
     chunk_project_id: ObjectId
     resource_id: ObjectId = Field(default=None, description="ID of the file associated with the resource, if applicable")
-    
-
-
-    
-
 
     
     class Config:
@@ -33,4 +28,8 @@ class DataChunk(BaseModel):
                 "unique": False
             }
         ]
-    
+
+class RetrivedDocument(BaseModel):
+    score: float = Field(..., description="ID of the document")
+    text: str = Field(..., description="Text content of the document")
+    metadata: Optional[dict] = Field(None, description="Optional metadata associated with the document")
